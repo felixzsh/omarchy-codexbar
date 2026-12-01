@@ -36,8 +36,9 @@ The panel mirrors the native Model Usage widget's layout:
   on the right to switch between every provider that reports usable data.
 - **Limits** — the provider's windows (5-Hour, Weekly, Monthly) as meters with
   the percentage used and a "resets in X" countdown. When CodexBar reports a
-  **pace** forecast, each row also shows how far the window is expected to be
-  used at the current burn rate and whether it lasts until reset.
+  **pace**, each row also shows how far the usage is ahead of or in reserve
+  against the expected pace (e.g. "95% in reserve", "2% ahead of pace") and
+  whether it lasts until reset or runs out in X (in red).
 - **Credits** — balance when the provider exposes one. CodexBar 0.53 reports
   spend as `usage.providerCost`; a positive limit becomes a credit balance.
 - **Tokens by day** — only when CodexBar reports a daily token history. That

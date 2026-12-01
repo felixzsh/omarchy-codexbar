@@ -160,6 +160,7 @@ function normalizeWindow(raw, fallbackTitle, paceRaw) {
     pace = {
       expectedPercent: Math.min(1, Math.round(expected * 1000000) / 1000000),
       deltaPercent: toNumber(paceRaw.deltaPercent, null),
+      etaSeconds: toNumber(paceRaw.etaSeconds, null),
       willLastToReset: paceRaw.willLastToReset === true,
       stage: cleanText(paceRaw.stage),
       summary: cleanText(paceRaw.summary)
