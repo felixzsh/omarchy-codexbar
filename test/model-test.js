@@ -174,6 +174,8 @@ const newSchema = [
   assert.strictEqual(p.windows[0].pace.willLastToReset, true)
   assert.strictEqual(p.windows[2].pace.stage, "farBehind")
   assert.strictEqual(p.windows[2].pace.willLastToReset, true)
+  assert.strictEqual(p.windows[0].pace.deltaPercent, -91)
+  assert.strictEqual(p.windows[0].pace.etaSeconds, null)
   // A zero providerCost limit is spend, not a credit pool -> no balance shown.
   assert.strictEqual(p.creditsRemaining, null)
   assert.strictEqual(p.creditsTotal, null)

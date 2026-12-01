@@ -165,7 +165,8 @@ Panel {
     return {
       title: window.title,
       percent: Number(window.percent),
-      resetAt: String(window.resetAt || "")
+      resetAt: String(window.resetAt || ""),
+      pace: window.pace
     }
   }
 
@@ -708,19 +709,23 @@ Panel {
       font.pixelSize: Style.font.caption
     }
 
-    // CodexBar's pace forecast: how far the window is expected to be used at
-    // the current burn rate, and whether it lasts to the reset.
+    // CodexBar's pace: the gap to the expected usage, and whether the window
+    // lasts to the reset (or when it runs out). Both come from CodexBar.
     Text {
       textFormat: Text.PlainText
       visible: Boolean(limitRow.window && limitRow.window.pace)
       width: parent.width
       text: {
-        var pc = limitRow.window.pace
+        var pc = limitRow.window ? limitRow.window.pace : null
         if (!pc) return ""
-        var parts = ["At this pace"]
-        if (pc.expectedPercent >= 0)
-          parts.push("~" + Math.round(pc.expectedPercent * 100) + "% used")
-        parts.push(pc.willLastToReset ? "lasts until reset" : "runs out before reset")
+        var parts = []
+        if (pc.deltaPercent !== null) {
+          var gap = Math.round(Math.abs(pc.deltaPercent))
+          parts.push(gap === 0 ? "On pace" : gap + (pc.deltaPercent < 0 ? "% in reserve" : "% ahead of pace"))
+        }
+        if (pc.willLastToReset) parts.push("lasts until reset")
+        else if (pc.etaSeconds !== null) parts.push("runs out in " + root.formatDuration(pc.etaSeconds * 1000))
+        else parts.push("runs out before reset")
         return parts.join(" · ")
       }
       color: Boolean(limitRow.window && limitRow.window.pace && !limitRow.window.pace.willLastToReset) ? root.urgent : root.dim
